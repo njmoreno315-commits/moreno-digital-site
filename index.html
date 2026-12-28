@@ -671,6 +671,10 @@ header .btn-small{margin-left:0}
 .hd-tag{display:inline-block;font-size:.78rem;font-weight:700;padding:3px 9px;border-radius:999px;background:var(--teal-soft);color:var(--teal)}
 .hd-tag.review{background:var(--copper-soft);color:var(--copper-dark)}
 .hd-decide{font:inherit;font-size:.85rem;font-weight:700;padding:6px 10px;min-height:36px;border-radius:10px;border:1px solid var(--line);background:var(--paper);color:var(--ink);cursor:pointer}
+.hd-log .bubble.them{color:#14202e}
+@media (prefers-color-scheme: dark){ .hd-log .bubble.them{background:#1c2d40;color:var(--ink)} }
+.hd-detail td{text-align:left!important;font-weight:400!important;color:var(--ink-2);background:var(--paper)}
+.hd-detail p{margin:4px 0}
 .hd-check{list-style:none;padding:0;margin:8px 0 4px;display:grid;gap:10px;max-width:680px}
 .hd-check li{padding-left:28px;position:relative;color:var(--ink-2)}
 .hd-check li::before{content:"\2713";position:absolute;left:0;color:var(--teal);font-weight:800}
@@ -1224,7 +1228,7 @@ header .btn-small{margin-left:0}
         <!-- 5 OWNER -->
         <div class="hd-pane" data-pane="5" hidden>
           <h3>Step 5: The owner&rsquo;s view</h3>
-          <p class="hd-note">One simple list. Tap an applicant to read the interview. You decide who comes in.</p>
+          <p class="hd-note">One simple list. Tap <b>Read</b> to see an interview. You decide who comes in.</p>
           <table class="hd-table hd-owner"><thead><tr><th>Applicant</th><th>Score</th><th>AI suggests</th><th>Your decision</th></tr></thead><tbody id="hdOwner"></tbody></table>
           <button type="button" class="btn btn-primary" data-go="6">Next: onboarding with no paperwork</button>
         </div>
@@ -2334,12 +2338,19 @@ header .btn-small{margin-left:0}
     app.fast = app.total>=70;
     $('hdVerdict').innerHTML = app.fast ? '&#127881; Strong match. The AI suggests inviting you to a face-to-face interview.' : 'The owner will review your interview personally. Nobody is turned down by the AI alone.';
   }
+  var SAMPLE_ANS={
+    'Maria G. (sample)':['Three years at the front desk of a family medical clinic: check-ins, phones, insurance cards and scheduling.','I greet the person in front of me, then work through calls and messages by urgency, and I ask for help early.','I once entered a wrong phone number for a patient. I caught it on the reminder list, called them, fixed it and started reading numbers back.','I love helping nervous patients feel at ease.'],
+    'Devon R. (sample)':['Cashier and shift lead at a grocery store for two years.','I keep the line moving and call for backup when it gets long.','I miscounted a drawer once. I told my manager right away and we found it together.','I want steady weekday hours and to learn a health office.'],
+    'Chris P. (sample)':['Warehouse work.','Whatever the boss says.','Not really.','I need a job.']};
   function fillOwner(){
     var list=[{n:'Maria G. (sample)',s:84},{n:'Devon R. (sample)',s:76},{n:(app.name==='You'?'You (demo)':esc(app.name)+' (you)'),s:app.total,me:true},{n:'Chris P. (sample)',s:58}];
     list.sort(function(a,b){return b.s-a.s;});
-    $('hdOwner').innerHTML=list.map(function(r){ var fast=r.s>=70;
-      return '<tr'+(r.me?' class="me"':'')+'><td>'+r.n+'</td><td>'+r.s+'</td><td><span class="hd-tag'+(fast?'':' review')+'">'+(fast?'Invite in person':'Owner review')+'</span></td><td><button type="button" class="hd-decide">'+(fast?'Invite':'Read interview')+'</button></td></tr>'; }).join('');
-    $('hdOwner').querySelectorAll('.hd-decide').forEach(function(b){ b.addEventListener('click', function(){ b.textContent = b.textContent==='Invite'?'Invited \u2713':'Opened (demo)'; b.disabled=true; }); });
+    $('hdOwner').innerHTML=list.map(function(r,i){ var fast=r.s>=70, ans=r.me?answers:SAMPLE_ANS[r.n]||[];
+      var detail=QUESTIONS.map(function(q,k){ return '<p><b>'+esc(q.q)+'</b><br>'+esc(ans[k]||'(no answer)')+'</p>'; }).join('');
+      return '<tr'+(r.me?' class="me"':'')+'><td>'+r.n+'</td><td>'+r.s+'</td><td><span class="hd-tag'+(fast?'':' review')+'">'+(fast?'Invite in person':'Owner review')+'</span></td><td><button type="button" class="hd-decide" data-read="'+i+'" aria-expanded="false">Read</button> <button type="button" class="hd-decide" data-invite>Invite</button></td></tr>'+
+        '<tr class="hd-detail" id="hdDetail'+i+'" hidden><td colspan="4">'+detail+'</td></tr>'; }).join('');
+    $('hdOwner').querySelectorAll('[data-read]').forEach(function(b){ b.addEventListener('click', function(){ var d=$('hdDetail'+b.getAttribute('data-read')); d.hidden=!d.hidden; b.setAttribute('aria-expanded', String(!d.hidden)); b.textContent=d.hidden?'Read':'Hide'; }); });
+    $('hdOwner').querySelectorAll('[data-invite]').forEach(function(b){ b.addEventListener('click', function(){ b.textContent='Invited \u2713'; b.disabled=true; }); });
   }
   $('hdRestart').addEventListener('click', function(){ $('hdApply').reset(); $('hdLog').innerHTML=''; $('hdConsent').checked=false; slot=null; slots.forEach(function(x){x.setAttribute('aria-pressed','false');}); $('hdHumanMsg').hidden=true; canBook(); qi=0; answers=[]; show(1); root.scrollIntoView({behavior:'smooth',block:'start'}); });
   show(1);
