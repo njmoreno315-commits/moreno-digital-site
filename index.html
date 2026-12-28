@@ -635,6 +635,51 @@ header .btn-small{margin-left:0}
 @media (prefers-color-scheme: dark){ .more-link{color:#f0924f} }
 .soon-tag{margin-left:8px;font-size:.72rem;font-weight:700;letter-spacing:.06em;text-transform:uppercase;background:var(--copper-soft);color:var(--copper-dark);border-radius:999px;padding:3px 9px}
 @media (prefers-color-scheme: dark){ .soon-tag{color:#f0924f} }
+/* Hiring demo */
+.hire-demo{padding-top:0}
+.hd-steps{list-style:none;margin:0 0 16px;padding:0;display:flex;flex-wrap:wrap;gap:8px}
+.hd-steps li{font-size:.85rem;font-weight:700;padding:7px 12px;border-radius:999px;background:var(--card);border:1px solid var(--line);color:var(--ink-2)}
+.hd-steps li.on{background:var(--teal);border-color:var(--teal);color:#fff}
+.hd-steps li.done{background:var(--teal-soft);color:var(--ink)}
+.hd-card{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);padding:24px;box-shadow:var(--shadow)}
+.hd-card h3{font-size:1.25rem;margin:6px 0 8px}
+.hd-job{font-weight:600;color:var(--ink-2);margin:0 0 6px}
+.hd-note{color:var(--ink-2);font-size:.95rem;margin:6px 0 12px}
+.hd-form{display:grid;gap:14px;max-width:640px}
+.hd-form label{display:grid;gap:6px;font-weight:600}
+.hd-form input,.hd-form select,.hd-form textarea,.hd-answer textarea{font:inherit;padding:11px 12px;border:1px solid var(--line);border-radius:12px;background:var(--paper);color:var(--ink);min-height:44px}
+.hd-form .btn{justify-self:start}
+.hd-slots{display:flex;flex-wrap:wrap;gap:10px;margin:8px 0 14px}
+.hd-slot{font:inherit;font-weight:600;padding:10px 14px;min-height:44px;border-radius:12px;border:2px solid var(--line);background:var(--paper);color:var(--ink);cursor:pointer}
+.hd-slot[aria-pressed="true"]{border-color:var(--teal);background:var(--teal-soft)}
+.hd-consent{display:flex;gap:10px;align-items:flex-start;max-width:680px;margin:6px 0 4px;font-size:.97rem}
+.hd-consent input{width:22px;height:22px;flex:none;margin-top:2px}
+.hd-link{font:inherit;background:none;border:0;color:var(--copper-dark);font-weight:700;cursor:pointer;margin-left:8px;min-height:44px;text-decoration:underline}
+.btn[disabled]{opacity:.5;cursor:not-allowed}
+.hd-log{max-height:340px;overflow:auto;margin-bottom:12px}
+.hd-answer{display:grid;gap:8px;max-width:680px}
+.hd-answer-row{display:flex;gap:10px;align-items:center;justify-content:space-between;flex-wrap:wrap}
+.hd-score{font-family:"Bricolage Grotesque",sans-serif;font-weight:800;font-size:3rem;color:var(--teal);line-height:1}
+.hd-score small{font-size:1rem;color:var(--ink-2);margin-left:6px}
+.hd-verdict{font-weight:700;font-size:1.08rem;margin:10px 0}
+.hd-table{width:100%;max-width:680px;border-collapse:collapse;margin:8px 0 12px;font-size:.96rem}
+.hd-table td,.hd-table th{text-align:left;padding:9px 8px;border-bottom:1px solid var(--line)}
+.hd-table td:last-child{text-align:right;font-weight:700}
+.hd-owner td:last-child{text-align:left}
+.hd-owner tr.me{background:var(--teal-soft)}
+.hd-owner tr.me .hd-tag{background:var(--card)}
+.hd-tag{display:inline-block;font-size:.78rem;font-weight:700;padding:3px 9px;border-radius:999px;background:var(--teal-soft);color:var(--teal)}
+.hd-tag.review{background:var(--copper-soft);color:var(--copper-dark)}
+.hd-decide{font:inherit;font-size:.85rem;font-weight:700;padding:6px 10px;min-height:36px;border-radius:10px;border:1px solid var(--line);background:var(--paper);color:var(--ink);cursor:pointer}
+.hd-log .bubble.them{color:#14202e}
+@media (prefers-color-scheme: dark){ .hd-log .bubble.them{background:#1c2d40;color:var(--ink)} }
+.hd-detail td{text-align:left!important;font-weight:400!important;color:var(--ink-2);background:var(--paper)}
+.hd-detail p{margin:4px 0}
+.hd-check{list-style:none;padding:0;margin:8px 0 4px;display:grid;gap:10px;max-width:680px}
+.hd-check li{padding-left:28px;position:relative;color:var(--ink-2)}
+.hd-check li::before{content:"\2713";position:absolute;left:0;color:var(--teal);font-weight:800}
+.sr-only{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+@media (prefers-color-scheme: dark){ .hd-link{color:#f0924f} .hd-tag.review{color:#f0924f} }
 .auto-cta{margin-top:24px;display:flex;flex-wrap:wrap;gap:12px;align-items:center}
 </style>
 </head>
@@ -1026,6 +1071,7 @@ header .btn-small{margin-left:0}
             <li><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#0e7c6b" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg>Simple checklists and training guides for new staff</li>
             <li><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#0e7c6b" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg>You make every hiring decision. We don&rsquo;t place workers or take a cut of wages</li>
           </ul>
+          <a class="more-link" href="#hiring-demo">Try the hiring demo &rarr;</a>
           <a class="more-link" href="mailto:hello@joeymorenodigital.com?subject=Hiring%20help%20for%20my%20business">Ask about hiring help &rarr;</a>
         </article>
         <article class="auto-card more-card">
@@ -1086,6 +1132,123 @@ header .btn-small{margin-left:0}
           </ul>
           <a class="more-link" href="mailto:hello@joeymorenodigital.com?subject=Win-back%20messages%20for%20my%20business">Ask about win-back messages &rarr;</a>
         </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- HIRING DEMO -->
+  <section class="hire-demo" id="hiring-demo">
+    <div class="wrap">
+      <div class="auto-head">
+        <div>
+          <p class="eyebrow">Try it: the hiring demo</p>
+          <h2>Apply, interview with AI, get a score. No paperwork.</h2>
+          <p class="lede">This is the hiring system we can set up on your website. Play the applicant for a sample job and see each step, then see what the owner sees.</p>
+        </div>
+        <div class="growth-start">
+          <b>Just a demo</b>
+          <p>Sample business, sample job. Everything stays in your browser: nothing you type is saved or sent. In the real version, an AI calls the applicant by phone, and the owner makes every hiring decision.</p>
+        </div>
+      </div>
+
+      <ol class="hd-steps" aria-label="Demo steps">
+        <li data-step="1" class="on">Apply</li>
+        <li data-step="2">Book</li>
+        <li data-step="3">AI interview</li>
+        <li data-step="4">Score</li>
+        <li data-step="5">Owner view</li>
+        <li data-step="6">No paperwork</li>
+      </ol>
+
+      <div class="hd-card" id="hdCard" aria-live="polite">
+
+        <!-- 1 APPLY -->
+        <div class="hd-pane" data-pane="1">
+          <p class="hd-job"><span class="demo-badge"><span class="pulse" aria-hidden="true"></span>Sample job</span> Front Desk Receptionist &middot; Sunrise Family Dental (sample) &middot; $18&ndash;$21/hr &middot; Mon&ndash;Fri, 8&ndash;5</p>
+          <h3>Step 1: Apply</h3>
+          <p class="hd-note">Every applicant gets the same questions.</p>
+          <form id="hdApply" class="hd-form">
+            <label>First name (optional)<input type="text" id="hdName" maxlength="30" placeholder="Sample" autocomplete="off"></label>
+            <label>Can you work Monday&ndash;Friday, 8 am to 5 pm?
+              <select id="hdAvail"><option value="2">Yes, all of it</option><option value="1">Most of it</option><option value="0">No</option></select></label>
+            <label>This job pays $18&ndash;$21 an hour. Does that work for you?
+              <select id="hdPay"><option value="2">Yes</option><option value="0">No</option></select></label>
+            <label>When could you start?
+              <select id="hdStart"><option value="2">Within 2 weeks</option><option value="1">In 2&ndash;4 weeks</option><option value="0">Not sure yet</option></select></label>
+            <label>Tell us about a time you helped an upset customer.
+              <textarea id="hdStory" rows="3" maxlength="600" placeholder="Type a short answer, or tap a sample below"></textarea></label>
+            <div class="demo-chips">
+              <button type="button" class="demo-chip" data-fill="hdStory" data-text="At my last job a customer was upset about a long wait. I apologized, explained the delay, offered them a seat and water, and checked on them every few minutes. They thanked me when they left.">Use a sample answer</button>
+            </div>
+            <button type="submit" class="btn btn-primary">Submit application</button>
+          </form>
+        </div>
+
+        <!-- 2 BOOK -->
+        <div class="hd-pane" data-pane="2" hidden>
+          <h3>Step 2: Book your AI phone interview</h3>
+          <p id="hdScreenMsg" class="hd-note"></p>
+          <div class="hd-slots" role="group" aria-label="Pick a time">
+            <button type="button" class="hd-slot">Tomorrow 10:00 am</button>
+            <button type="button" class="hd-slot">Tomorrow 2:30 pm</button>
+            <button type="button" class="hd-slot">Thursday 9:00 am</button>
+            <button type="button" class="hd-slot">Thursday 4:00 pm</button>
+          </div>
+          <label class="hd-consent"><input type="checkbox" id="hdConsent"> <span>I understand an <b>AI interviewer</b> will call me, the call is recorded and written down, and a person at the business makes the hiring decision. I can ask for a person instead at any time.</span></label>
+          <p class="hd-note">In the real version, the AI calls your phone at this time. In this demo, you&rsquo;ll type your answers instead.</p>
+          <button type="button" class="btn btn-primary" id="hdBook" disabled>Book and start the demo interview</button>
+          <button type="button" class="hd-link" id="hdHuman">I&rsquo;d rather talk to a person</button>
+          <p class="hd-note" id="hdHumanMsg" hidden>No problem. In the real version, the owner gets a note to call you instead. (Demo: let&rsquo;s keep going so you can see the AI interview.)</p>
+        </div>
+
+        <!-- 3 INTERVIEW -->
+        <div class="hd-pane" data-pane="3" hidden>
+          <h3>Step 3: The AI interview</h3>
+          <div class="demo-log hd-log" id="hdLog"></div>
+          <form id="hdAnswerForm" class="hd-answer">
+            <label class="sr-only" for="hdAnswer">Your answer</label>
+            <textarea id="hdAnswer" rows="2" maxlength="600" placeholder="Type your answer"></textarea>
+            <div class="hd-answer-row">
+              <button type="button" class="demo-chip" id="hdSample">Use a sample answer</button>
+              <button type="submit" class="btn btn-primary btn-small">Send</button>
+            </div>
+          </form>
+        </div>
+
+        <!-- 4 SCORE -->
+        <div class="hd-pane" data-pane="4" hidden>
+          <h3>Step 4: Your score</h3>
+          <div class="hd-score"><span id="hdTotal">0</span><small>/ 100</small></div>
+          <p id="hdVerdict" class="hd-verdict"></p>
+          <table class="hd-table"><caption class="sr-only">Score details</caption><tbody id="hdBreakdown"></tbody></table>
+          <p class="hd-note"><b>Demo scoring</b> uses simple rules so you can see how it works. In the real version, an AI scores answers against the owner&rsquo;s own score sheet, the same for everyone, and the owner reviews every result before anyone is turned down.</p>
+          <button type="button" class="btn btn-primary" data-go="5">See what the owner sees</button>
+        </div>
+
+        <!-- 5 OWNER -->
+        <div class="hd-pane" data-pane="5" hidden>
+          <h3>Step 5: The owner&rsquo;s view</h3>
+          <p class="hd-note">One simple list. Tap <b>Read</b> to see an interview. You decide who comes in.</p>
+          <table class="hd-table hd-owner"><thead><tr><th>Applicant</th><th>Score</th><th>AI suggests</th><th>Your decision</th></tr></thead><tbody id="hdOwner"></tbody></table>
+          <button type="button" class="btn btn-primary" data-go="6">Next: onboarding with no paperwork</button>
+        </div>
+
+        <!-- 6 PAPERLESS -->
+        <div class="hd-pane" data-pane="6" hidden>
+          <h3>Step 6: Hired! No paperwork</h3>
+          <ul class="hd-check">
+            <li><b>Offer letter</b> signed on your phone</li>
+            <li><b>W-4 and Arizona A-4</b> tax forms filled in and signed online</li>
+            <li><b>Direct deposit and emergency contact</b> online</li>
+            <li><b>Form I-9:</b> the owner still checks ID documents, in person or through the government&rsquo;s approved remote option</li>
+            <li><b>First-week checklist</b> and 30/60/90-day check-ins scheduled automatically</li>
+          </ul>
+          <div class="auto-cta">
+            <a class="btn btn-primary" href="mailto:hello@joeymorenodigital.com?subject=Hiring%20system%20for%20my%20business&amp;body=Hi%20Joey%2C%0A%0AI%20tried%20the%20hiring%20demo%20and%20I%27d%20like%20to%20talk%20about%20setting%20it%20up.%0A%0ABusiness%20name%3A%0AJobs%20we%20hire%20for%3A%0A%0AThanks!">I want this for my business</a>
+            <button type="button" class="btn auto-call" id="hdRestart">Start the demo over</button>
+          </div>
+        </div>
+
       </div>
     </div>
   </section>
@@ -1570,6 +1733,7 @@ header .btn-small{margin-left:0}
     if (has(q, ['meta ads','facebook ad','instagram ad','ads','advertis'])) return {html:'<strong>Meta Ads &amp; AI follow-up</strong> puts your business in front of nearby customers on Facebook and Instagram, captures the lead, and replies automatically while they&rsquo;re still interested — instead of hours later.\n\nTry the &ldquo;Simulate a new ad lead&rdquo; demo in the <a href="#growth">growth add-ons section</a>. Ad setup is quoted to fit your business and budget.'};
     if (has(q, ['free preview','preview','sample','see it first','trial'])) return {html:'Here&rsquo;s how the free preview works:\n\n<strong>1.</strong> We build a sample version of your website — your business, services and reviews — free.\n<strong>2.</strong> You look it over and tell us what to change.\n<strong>3.</strong> Only if you love it do you pick a plan and we launch it on your domain.\n\nNo payment to see it, no obligation. Tap <strong>Start free preview</strong> below and I&rsquo;ll get it going.'};
     if (/\breviews?\b|\bgoogle rating\b|\bstars?\b|\breputation\b/.test(q)) return {html:'The <strong>review funnel</strong> automatically asks happy customers for a review after each job, with a one-tap link straight to your Google reviews — plus a private way to reach you if something wasn&rsquo;t right.\n\nYou can try it as the customer in the <a href="#growth">growth add-ons section</a>. It&rsquo;s quoted to fit your business.'};
+    if (has(q, ['hiring demo','hiring system','interview','apply','application'])) return {html:'Try the <a href="#hiring-demo">hiring demo</a>: apply for a sample job, book an AI interview, answer 4 questions, and see your score and the owner&rsquo;s view. Nothing you type is saved. In the real version an AI calls applicants by phone, and the owner makes every hiring decision.'};
     if (has(q, ['hiring','hire','employee','staff','job post','kit','template','found by ai','chatgpt','google business','bookkeeping','money snapshot','cash flow','class','workshop','win back','win-back','referral','more services'])) return {html:'Besides websites and AI setup, we help with:\n\n<strong>Hiring help</strong>: job posts, screening questions and interview booking (you make every decision)\n<strong>Get found by AI</strong>: Google Business Profile and listings, so ChatGPT and Google&rsquo;s AI can find you\n<strong>Monthly money snapshot</strong>: money in and out, who owes you, a folder for your accountant\n<strong>Win-back and referral messages</strong>\n<strong>AI starter kits</strong> and <strong>AI classes for owners</strong> (coming soon)\n\nSee <a href="#more">More ways we help</a>, or email <a href="mailto:hello@joeymorenodigital.com">hello@joeymorenodigital.com</a>.'};
     if (has(q, ['ai check','check-up','check up','automat','dental','dentist','receptionist','paperwork','ai for','ai help','ai tool','artificial'])) return {html:'Big companies already have AI working for them, and we help small businesses catch up, with no tech knowledge needed.\n\nIt starts with a <strong>free AI check-up</strong>: tell us what eats up your day, and we&rsquo;ll show you what AI could take off your plate. Examples: answering calls and texts after hours, booking appointments, follow-ups, sorting invoices, and for dental offices, tracking staff license and insurance-panel renewals.\n\nNo website yet? We start there. See the <a href="#ai">AI for small businesses</a> section, or email <a href="mailto:hello@joeymorenodigital.com">hello@joeymorenodigital.com</a>.'};
     if (has(q, ['add-on','add on','addon','ai ','growth tool','what else'])) return {html:'Four growth add-ons, added one at a time when you&rsquo;re ready:\n\n<strong>1. AI chatbot</strong> — answers customers on your site 24/7 (that&rsquo;s me, in demo form)\n<strong>2. AI CRM</strong> — lead pipeline + missed-call text-back\n<strong>3. Meta Ads &amp; AI follow-up</strong> — Facebook/Instagram ads with instant lead replies\n<strong>4. Review funnel</strong> — automatic review requests after each job\n\nEach is quoted to fit your business. The website comes first — want the pricing?'};
@@ -1972,6 +2136,7 @@ header .btn-small{margin-left:0}
     { id:'addon-voice-search', title:'Voice search — included', blurb:'Voice search is included in the general package — customers say what they want and land on it.', keys:{'voice search':14,'voice':10,'microphone':10,'speak':8,'mic':8} },
     { id:'included', title:'What\u2019s included', blurb:'Custom design, mobile-first, hosting, maintenance and updates handled.', keys:{'included':11,'whats included':12,"what's included":12,'hosting':7,'features':8,'maintenance':7,'website includes':10} },
     { id:'ai', title:'AI for small businesses', blurb:'Free AI check-up, then AI helpers set up and looked after for you: phones, texts, paperwork and follow-ups.', keys:{'ai':12,'artificial intelligence':14,'ai tools':12,'automation':12,'automate':12,'dental':12,'dentist':12,'check up':10,'check-up':10,'agent':9,'receptionist':11,'paperwork':10} },
+    { id:'hiring-demo', title:'Hiring demo', blurb:'Try it: apply, book an AI interview, get a score, see the owner view. Nothing is saved.', keys:{'hiring demo':16,'apply':11,'application':11,'interview':13,'job':8,'hiring system':15} },
     { id:'more', title:'More ways we help', blurb:'Hiring help, ready-made AI kits, getting found by AI, a monthly money snapshot, AI classes and win-back messages.', keys:{'hiring':13,'hire':12,'employees':11,'staff':9,'job post':12,'kit':11,'kits':11,'template':9,'found by ai':13,'chatgpt':10,'google business':12,'listing':9,'money':10,'bookkeeping':12,'cash':9,'snapshot':11,'class':12,'classes':12,'workshop':12,'learn':8,'win back':12,'referral':12,'more services':12,'services':6} },
     { id:'growth', title:'Growth add-ons', blurb:'Chatbot, CRM, Meta Ads and review funnel add-ons, plus included voice search.', keys:{'growth':10,'add ons':11,'add-ons':11,'addons':11,'add on':10,'add':3} },
     { id:'faq', title:'FAQ', blurb:'Domain ownership, cancelling, timelines and more, answered straight.', keys:{'faq':12,'questions':9,'cancel':10,'domain':10,'contract':8,'own my':8} },
@@ -2104,6 +2269,91 @@ header .btn-small{margin-left:0}
     }
   });
 
+})();
+
+/* ---------- Hiring demo: runs only in the browser; nothing is saved or sent ---------- */
+(function(){
+  var root = document.getElementById('hiring-demo'); if (!root) return;
+  var $ = function(id){ return document.getElementById(id); };
+  var panes = root.querySelectorAll('.hd-pane'), steps = root.querySelectorAll('.hd-steps li');
+  var app = {}, slot = null, qi = 0, answers = [];
+  var QUESTIONS = [
+    {q:'Walk me through your most recent job. What did a normal day look like?', keys:['customer','phone','schedule','team','help','clean','organ','cash','computer','greet'], sample:'I worked the front counter at a pharmacy for two years. I greeted customers, answered phones, rang up orders on the computer and kept the counter organized.'},
+    {q:'When it gets really busy, how do you decide what to do first?', keys:['first','priorit','urgent','list','calm','help','ask','team','phone'], sample:'I stay calm and handle the person in front of me first, then return calls in order. If something is urgent I ask a teammate to help so nobody waits too long.'},
+    {q:'Tell me about a time you made a mistake at work. How did you handle it?', keys:['sorry','fix','told','learn','manager','owned','apolog','checked','again'], sample:'I once booked two customers at the same time. I told my manager right away, apologized, fixed the schedule, and since then I always double-check before I confirm.'},
+    {q:'Why does this job interest you?', keys:['people','help','dental','health','team','grow','learn','steady','patient','community'], sample:'I enjoy helping people feel comfortable, and I want to grow in a health office with a friendly team and steady hours.'}
+  ];
+  function esc(t){ return String(t).replace(/[&<>"']/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c];}); }
+  function show(n){
+    panes.forEach(function(p){ p.hidden = p.getAttribute('data-pane') !== String(n); });
+    steps.forEach(function(li){ var k=+li.getAttribute('data-step'); li.className = k===n?'on':(k<n?'done':''); });
+    if (n===3 && qi===0 && !$('hdLog').children.length) startInterview();
+    if (n===5) fillOwner();
+  }
+  function bubble(who, html){ var p=document.createElement('p'); p.className='bubble '+(who==='me'?'us':'them'); p.innerHTML=html; $('hdLog').appendChild(p); $('hdLog').scrollTop=$('hdLog').scrollHeight; }
+  function answerPoints(text, keys){
+    var t=String(text||'').toLowerCase(), words=t.split(/\s+/).filter(Boolean).length, hits=0;
+    keys.forEach(function(k){ if(t.indexOf(k)!==-1) hits++; });
+    var pts = Math.min(10, Math.round(words/6)) + Math.min(10, hits*3);
+    return Math.max(0, Math.min(20, pts));
+  }
+  root.querySelectorAll('[data-fill]').forEach(function(b){ b.addEventListener('click', function(){ $(b.getAttribute('data-fill')).value=b.getAttribute('data-text'); }); });
+  root.querySelectorAll('[data-go]').forEach(function(b){ b.addEventListener('click', function(){ show(+b.getAttribute('data-go')); root.scrollIntoView({behavior:'smooth',block:'start'}); }); });
+
+  $('hdApply').addEventListener('submit', function(e){
+    e.preventDefault();
+    app = { name: ($('hdName').value||'').trim().slice(0,30) || 'You', avail:+$('hdAvail').value, pay:+$('hdPay').value, start:+$('hdStart').value, story:$('hdStory').value };
+    app.screen = app.avail*2 + app.pay*2 + app.start + Math.round(answerPoints(app.story,['sorry','listen','calm','help','fix','apolog','explain','check'])/4);
+    $('hdScreenMsg').innerHTML = 'Thanks, '+esc(app.name==='You'?'there':app.name)+'! Your application is in. Every applicant who meets the basic needs of the job gets an AI phone interview. Pick a time that works for you.';
+    show(2);
+  });
+  var slots = root.querySelectorAll('.hd-slot');
+  function canBook(){ $('hdBook').disabled = !(slot && $('hdConsent').checked); }
+  slots.forEach(function(b){ b.setAttribute('aria-pressed','false'); b.addEventListener('click', function(){ slots.forEach(function(x){x.setAttribute('aria-pressed','false');}); b.setAttribute('aria-pressed','true'); slot=b.textContent; canBook(); }); });
+  $('hdConsent').addEventListener('change', canBook);
+  $('hdHuman').addEventListener('click', function(){ $('hdHumanMsg').hidden=false; });
+  $('hdBook').addEventListener('click', function(){ show(3); });
+
+  function startInterview(){
+    qi=0; answers=[];
+    bubble('them','Hi'+(app.name&&app.name!=='You'?' '+esc(app.name):'')+', this is the AI interviewer for Sunrise Family Dental (sample), calling for your '+esc(slot||'scheduled')+' interview. I&rsquo;ll ask 4 short questions. The owner reads every interview and makes the decision. Ready? Here&rsquo;s the first one.');
+    bubble('them','<b>1.</b> '+QUESTIONS[0].q);
+  }
+  $('hdSample').addEventListener('click', function(){ if(qi<QUESTIONS.length) $('hdAnswer').value=QUESTIONS[qi].sample; });
+  $('hdAnswerForm').addEventListener('submit', function(e){
+    e.preventDefault(); var a=$('hdAnswer').value.trim(); if(!a||qi>=QUESTIONS.length) return;
+    bubble('me', esc(a)); answers.push(a); $('hdAnswer').value=''; qi++;
+    if (qi<QUESTIONS.length){ bubble('them','Thank you. <b>'+(qi+1)+'.</b> '+QUESTIONS[qi].q); }
+    else { bubble('them','That&rsquo;s all my questions. Thanks for your time! The owner will review your interview and get back to you within 2 business days.'); setTimeout(function(){ score(); show(4); }, 900); }
+  });
+
+  function score(){
+    var rows=[], total=0;
+    var fit = Math.round((app.avail*2+app.pay*2+app.start)/10*20); rows.push(['Schedule, pay and start date fit', fit, 20]); total+=fit;
+    var story = answerPoints(app.story,['sorry','listen','calm','help','fix','apolog','explain','check']); rows.push(['Upset-customer answer (application)', story, 20]); total+=story;
+    QUESTIONS.forEach(function(q,i){ var pts=Math.round(answerPoints(answers[i],q.keys)*.75); rows.push(['Interview: '+q.q, pts, 15]); total+=pts; });
+    app.total=Math.min(100,total);
+    $('hdTotal').textContent=app.total;
+    $('hdBreakdown').innerHTML=rows.map(function(r){ return '<tr><td>'+esc(r[0])+'</td><td>'+r[1]+' / '+r[2]+'</td></tr>'; }).join('');
+    app.fast = app.total>=70;
+    $('hdVerdict').innerHTML = app.fast ? '&#127881; Strong match. The AI suggests inviting you to a face-to-face interview.' : 'The owner will review your interview personally. Nobody is turned down by the AI alone.';
+  }
+  var SAMPLE_ANS={
+    'Maria G. (sample)':['Three years at the front desk of a family medical clinic: check-ins, phones, insurance cards and scheduling.','I greet the person in front of me, then work through calls and messages by urgency, and I ask for help early.','I once entered a wrong phone number for a patient. I caught it on the reminder list, called them, fixed it and started reading numbers back.','I love helping nervous patients feel at ease.'],
+    'Devon R. (sample)':['Cashier and shift lead at a grocery store for two years.','I keep the line moving and call for backup when it gets long.','I miscounted a drawer once. I told my manager right away and we found it together.','I want steady weekday hours and to learn a health office.'],
+    'Chris P. (sample)':['Warehouse work.','Whatever the boss says.','Not really.','I need a job.']};
+  function fillOwner(){
+    var list=[{n:'Maria G. (sample)',s:84},{n:'Devon R. (sample)',s:76},{n:(app.name==='You'?'You (demo)':esc(app.name)+' (you)'),s:app.total,me:true},{n:'Chris P. (sample)',s:58}];
+    list.sort(function(a,b){return b.s-a.s;});
+    $('hdOwner').innerHTML=list.map(function(r,i){ var fast=r.s>=70, ans=r.me?answers:SAMPLE_ANS[r.n]||[];
+      var detail=QUESTIONS.map(function(q,k){ return '<p><b>'+esc(q.q)+'</b><br>'+esc(ans[k]||'(no answer)')+'</p>'; }).join('');
+      return '<tr'+(r.me?' class="me"':'')+'><td>'+r.n+'</td><td>'+r.s+'</td><td><span class="hd-tag'+(fast?'':' review')+'">'+(fast?'Invite in person':'Owner review')+'</span></td><td><button type="button" class="hd-decide" data-read="'+i+'" aria-expanded="false">Read</button> <button type="button" class="hd-decide" data-invite>Invite</button></td></tr>'+
+        '<tr class="hd-detail" id="hdDetail'+i+'" hidden><td colspan="4">'+detail+'</td></tr>'; }).join('');
+    $('hdOwner').querySelectorAll('[data-read]').forEach(function(b){ b.addEventListener('click', function(){ var d=$('hdDetail'+b.getAttribute('data-read')); d.hidden=!d.hidden; b.setAttribute('aria-expanded', String(!d.hidden)); b.textContent=d.hidden?'Read':'Hide'; }); });
+    $('hdOwner').querySelectorAll('[data-invite]').forEach(function(b){ b.addEventListener('click', function(){ b.textContent='Invited \u2713'; b.disabled=true; }); });
+  }
+  $('hdRestart').addEventListener('click', function(){ $('hdApply').reset(); $('hdLog').innerHTML=''; $('hdConsent').checked=false; slot=null; slots.forEach(function(x){x.setAttribute('aria-pressed','false');}); $('hdHumanMsg').hidden=true; canBook(); qi=0; answers=[]; show(1); root.scrollIntoView({behavior:'smooth',block:'start'}); });
+  show(1);
 })();
 </script>
 </body>
