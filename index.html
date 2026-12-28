@@ -345,6 +345,9 @@ details .answer p+p{margin-top:10px}
 footer{border-top:1px solid var(--line);padding:36px 0 44px;color:var(--ink-2);font-size:.94rem}
 .foot{display:grid;gap:18px}
 @media(min-width:820px){ .foot{grid-template-columns:1fr auto;align-items:start} }
+.brand-text{display:flex;flex-direction:column;line-height:1.1}
+.brand-tag{font-family:"Public Sans",sans-serif;font-weight:600;font-size:.68rem;letter-spacing:.06em;color:var(--ink-2);margin-top:3px;white-space:nowrap}
+@media(min-width:561px) and (max-width:1180px){ .brand-tag{display:none} }
 .foot .brand{color:var(--ink);margin-bottom:8px}
 .foot-links{display:flex;flex-wrap:wrap;gap:4px}
 .foot-links a{padding:10px 12px;min-height:44px;display:inline-flex;align-items:center;text-decoration:none;font-weight:600}
@@ -641,7 +644,7 @@ header .btn-small{margin-left:0}
   <div class="wrap nav">
     <a class="brand" href="#top" aria-label="Moreno Digital home">
       <span class="brand-mark" aria-hidden="true">M<span>.</span></span>
-      Moreno&nbsp;Digital
+      <span class="brand-text">Moreno&nbsp;Digital<small class="brand-tag" title="Small Business Support Center">Moreno SBSC</small></span>
     </a>
     <nav class="nav-links" aria-label="Main">
       <a href="#included">What&rsquo;s included</a>
@@ -1372,7 +1375,7 @@ header .btn-small{margin-left:0}
   <div class="wrap foot">
     <div>
       <a class="brand" href="#top"><span class="brand-mark" aria-hidden="true">M<span>.</span></span>Moreno&nbsp;Digital</a>
-      <p>Custom websites and AI tools for local businesses.<br>South Phoenix, AZ 85041 &middot; joeymorenodigital.com</p>
+      <p><b>Moreno SBSC</b> &middot; Small Business Support Center<br>Custom websites and AI tools for local businesses.<br>South Phoenix, AZ 85041 &middot; joeymorenodigital.com</p>
       <p style="margin-top:10px"><a href="mailto:hello@joeymorenodigital.com" style="font-weight:700;padding:6px 0;display:inline-block">hello@joeymorenodigital.com</a><br><a href="tel:+19283205660" aria-label="Call Moreno Digital at (928) 320-5660" style="font-weight:700;padding:6px 0;display:inline-block">(928) 320-5660</a></p>
     </div>
     <nav class="foot-links" aria-label="Footer">
