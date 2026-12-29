@@ -657,6 +657,13 @@ header .btn-small{margin-left:0}
 @media (prefers-color-scheme: dark){ .more-link{color:#f0924f} }
 .soon-tag{margin-left:8px;font-size:.72rem;font-weight:700;letter-spacing:.06em;text-transform:uppercase;background:var(--copper-soft);color:var(--copper-dark);border-radius:999px;padding:3px 9px}
 @media (prefers-color-scheme: dark){ .soon-tag{color:#f0924f} }
+/* Kit signup */
+.kit-signup{display:grid;gap:8px;margin-top:6px;padding-top:12px;border-top:1px solid var(--line)}
+.kit-q{font-weight:700;margin:0}
+.kit-signup label{display:flex;gap:10px;align-items:center;min-height:36px;font-weight:600;color:var(--ink-2)}
+.kit-signup input{width:20px;height:20px;flex:none}
+.kit-signup .btn{justify-self:start}
+.kit-fine{font-size:.85rem;color:var(--ink-2);margin:0}
 /* Hiring demo */
 .hire-demo{padding-top:0}
 .hd-steps{list-style:none;margin:0 0 16px;padding:0;display:flex;flex-wrap:wrap;gap:8px}
@@ -1129,7 +1136,15 @@ header .btn-small{margin-left:0}
             <li><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#0e7c6b" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg>Staff checklist kit for opening, closing and daily tasks</li>
             <li><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#0e7c6b" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg>&ldquo;Get found by AI&rdquo; checklist</li>
           </ul>
-          <a class="more-link" href="mailto:hello@joeymorenodigital.com?subject=Tell%20me%20when%20the%20kits%20are%20ready">Tell me when kits are ready &rarr;</a>
+          <form class="kit-signup" id="kitSignup" aria-label="Get an email when kits are ready">
+            <p class="kit-q">Which kits would you want? We&rsquo;ll email you when they&rsquo;re ready.</p>
+            <label><input type="checkbox" name="kit" value="Hiring Kit" checked> Hiring kit</label>
+            <label><input type="checkbox" name="kit" value="AI starter kit for my kind of business"> AI starter kit</label>
+            <label><input type="checkbox" name="kit" value="Staff checklist kit"> Staff checklists</label>
+            <label><input type="checkbox" name="kit" value="Get found by AI checklist"> Get found by AI</label>
+            <button type="submit" class="btn btn-primary btn-small">Email me when they&rsquo;re ready</button>
+            <p class="kit-fine" id="kitMsg">Opens your email app with a short note to us. Your choices aren&rsquo;t saved on this site. We only email you about the kits.</p>
+          </form>
         </article>
         <article class="auto-card more-card">
           <span class="auto-tag">Get found by AI</span>
@@ -2314,6 +2329,21 @@ header .btn-small{margin-left:0}
     }
   });
 
+})();
+
+/* ---------- Kit signup: builds an email in the visitor's own mail app; nothing is sent by the site ---------- */
+(function(){
+  var f=document.getElementById('kitSignup'); if(!f) return;
+  f.addEventListener('submit',function(e){
+    e.preventDefault();
+    var picks=[].slice.call(f.querySelectorAll('input[name=kit]:checked')).map(function(i){return i.value;});
+    var msg=document.getElementById('kitMsg');
+    if(!picks.length){ msg.textContent='Tick at least one kit first.'; return; }
+    var subject='Kit waitlist: '+picks.join(', ');
+    var body='Hi Joey,\n\nPlease email me when these kits are ready:\n- '+picks.join('\n- ')+'\n\nMy business (optional):\n\nThanks!';
+    window.location.href='mailto:hello@joeymorenodigital.com?subject='+encodeURIComponent(subject)+'&body='+encodeURIComponent(body);
+    msg.textContent='Your email app should open now. Just press send. If it didn\u2019t open, email hello@joeymorenodigital.com and tell us which kits.';
+  });
 })();
 
 /* ---------- Hiring demo: runs only in the browser; nothing is saved or sent ---------- */
