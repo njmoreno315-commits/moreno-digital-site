@@ -711,6 +711,54 @@ header .btn-small{margin-left:0}
 @media (prefers-color-scheme: dark){ .hd-link{color:#f0924f} .hd-tag.review{color:#f0924f} }
 .auto-cta{margin-top:24px;display:flex;flex-wrap:wrap;gap:12px;align-items:center}
 .ladder-grid{display:grid;gap:18px;margin-top:28px}@media(min-width:860px){.ladder-grid{grid-template-columns:repeat(2,1fr)}}@media(min-width:1180px){.ladder-grid{grid-template-columns:repeat(4,1fr)}}.ladder-note{margin-top:18px;color:#43536a}.ladder-pilot{margin-top:18px;background:#fff;color:#14202e;border-radius:22px;padding:28px;display:grid;gap:10px}@media(min-width:860px){.ladder-pilot{grid-template-columns:1fr auto;align-items:center}}</style>
+<style id="fixes-2026-12">
+/* Header fit: show fewer links at mid widths so the free-preview button never gets cut off */
+@media(min-width:820px) and (max-width:1599px){
+  .nav-links a:nth-child(5),.nav-links a:nth-child(6){display:none}
+}
+@media(min-width:820px) and (max-width:1199px){
+  .nav-links a:nth-child(1),.nav-links a:nth-child(2){display:none}
+}
+/* 820-1279px: the phone number shrinks to a 44px call icon instead of disappearing */
+@media(min-width:820px) and (max-width:1279px){ .nav-phone{display:inline-flex;justify-content:center;width:44px;padding:0;gap:0} .nav-phone-num{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap} .nav-phone svg{width:20px;height:20px} }
+/* Short screens (phones held sideways): the header scrolls away instead of covering the page */
+@media(max-height:500px){ header{position:static} }
+/* Plan buttons in the automation pricing had no background or border */
+#automation-pricing .ladder-grid .btn,#automation-pricing .ladder-pilot .btn{background:var(--copper);color:#fff;border:1.5px solid var(--copper);text-align:center;justify-content:center}
+#automation-pricing .ladder-grid .btn:hover,#automation-pricing .ladder-pilot .btn:hover{background:var(--copper-dark);border-color:var(--copper-dark)}
+/* The custom-quote note was dark grey on navy */
+#automation-pricing .ladder-note{color:rgba(255,255,255,.86)}
+#automation-pricing .ladder-note a{color:#f6b17f}
+/* Contact email and phone links: 44px to tap */
+.email-line a{display:inline-flex;align-items:center;min-height:44px}
+/* Jump row: fade at the right edge says there is more to scroll */
+@media(max-width:819px){ .jump{-webkit-mask-image:linear-gradient(90deg,#000 85%,transparent);mask-image:linear-gradient(90deg,#000 85%,transparent);padding-right:40px} }
+@media(min-width:820px){ .nav .btn-primary{flex:none;white-space:nowrap} }
+@media(max-width:359px){ .nav{gap:5px} .nav .btn-primary{padding-left:10px;padding-right:10px} .brand{gap:5px} }
+/* Phone jump row: one tap to pricing, AI tools, FAQ or a call */
+.jump{display:none}
+@media(max-width:819px){
+  .jump{display:flex;gap:6px;overflow-x:auto;padding:0 16px 10px;scrollbar-width:none;-webkit-overflow-scrolling:touch}
+  .jump::-webkit-scrollbar{display:none}
+  .jump a{flex:none;display:inline-flex;align-items:center;gap:6px;min-height:44px;padding:0 14px;border-radius:999px;
+    border:1px solid var(--line);background:var(--card);color:var(--ink);font-weight:600;font-size:.92rem;text-decoration:none;white-space:nowrap}
+  .jump a.jump-call{background:var(--navy);border-color:var(--navy);color:#fff}
+  .jump a{padding:0 12px;font-size:.88rem}
+  /* the header is taller on phones with the jump row, so jumps land below it */
+  section[id],.growth-row[id]{scroll-margin-top:132px}
+}
+@media(max-width:819px) and (prefers-color-scheme: dark){ .jump a.jump-call{background:var(--copper);border-color:var(--copper);color:#fff} }
+/* Touch targets of at least 44px */
+.demo-chip{min-height:44px}
+.voice-nav-btn{width:44px!important;height:44px!important}
+.kit-signup label{min-height:44px}
+.about-email{display:inline-flex;align-items:center;min-height:44px}
+/* Readable small text */
+.brand-tag{font-size:.75rem}
+.soon-tag{font-size:.75rem}
+.brand{min-height:44px}
+.foot p a{display:inline-flex;align-items:center;min-height:44px}
+</style>
 </head>
 <body>
 
@@ -729,12 +777,20 @@ header .btn-small{margin-left:0}
       <a href="#growth">Growth add-ons</a>
       <a href="#faq">FAQ</a>
     </nav>
-    <a class="nav-phone" href="tel:+19283205660" aria-label="Call Moreno Digital at (928) 320-5660"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.13.96.36 1.9.7 2.8a2 2 0 0 1-.45 2.1L8.1 9.9a16 16 0 0 0 6 6l1.3-1.3a2 2 0 0 1 2.1-.45c.9.34 1.84.57 2.8.7A2 2 0 0 1 22 16.9Z"/></svg>(928) 320-5660</a>
+    <a class="nav-phone" href="tel:+19283205660" aria-label="Call Moreno Digital at (928) 320-5660"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.13.96.36 1.9.7 2.8a2 2 0 0 1-.45 2.1L8.1 9.9a16 16 0 0 0 6 6l1.3-1.3a2 2 0 0 1 2.1-.45c.9.34 1.84.57 2.8.7A2 2 0 0 1 22 16.9Z"/></svg><span class="nav-phone-num">(928) 320-5660</span></a>
     <button type="button" class="voice-nav-btn" data-open-voice aria-haspopup="dialog" aria-expanded="false" aria-controls="voicePanel" aria-label="Voice search this site" title="Voice search this site">
       <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="2" width="6" height="12" rx="3"/><path d="M5 10a7 7 0 0 0 14 0M12 19v3"/></svg>
     </button>
     <a class="btn btn-primary btn-small" href="mailto:hello@joeymorenodigital.com?subject=Free%20website%20preview%20for%20my%20business"><span class="cta-long">Get a free preview</span><span class="cta-short">Free preview</span></a>
   </div>
+  <nav class="jump" aria-label="Jump to">
+    <a class="jump-call" href="tel:+19283205660" aria-label="Call Moreno Digital at (928) 320-5660">Call</a>
+    <a href="#pricing">Pricing</a>
+    <a href="#ai">AI tools</a>
+    <a href="#contact">Contact</a>
+    <a href="#how">How it works</a>
+    <a href="#faq">FAQ</a>
+  </nav>
 </header>
 
 <main id="top">
