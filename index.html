@@ -743,7 +743,11 @@ header .btn-small{margin-left:0}
   .jump a{flex:none;display:inline-flex;align-items:center;gap:6px;min-height:44px;padding:0 14px;border-radius:999px;
     border:1px solid var(--line);background:var(--card);color:var(--ink);font-weight:600;font-size:.92rem;text-decoration:none;white-space:nowrap}
   .jump a.jump-call{background:var(--navy);border-color:var(--navy);color:#fff}
+  .jump a{padding:0 12px;font-size:.88rem}
+  /* the header is taller on phones with the jump row, so jumps land below it */
+  section[id],.growth-row[id]{scroll-margin-top:132px}
 }
+@media(max-width:819px) and (prefers-color-scheme: dark){ .jump a.jump-call{background:var(--copper);border-color:var(--copper);color:#fff} }
 /* Touch targets of at least 44px */
 .demo-chip{min-height:44px}
 .voice-nav-btn{width:44px!important;height:44px!important}
@@ -782,10 +786,10 @@ header .btn-small{margin-left:0}
   <nav class="jump" aria-label="Jump to">
     <a class="jump-call" href="tel:+19283205660" aria-label="Call Moreno Digital at (928) 320-5660">Call</a>
     <a href="#pricing">Pricing</a>
-    <a href="#how">How it works</a>
     <a href="#ai">AI tools</a>
-    <a href="#faq">FAQ</a>
     <a href="#contact">Contact</a>
+    <a href="#how">How it works</a>
+    <a href="#faq">FAQ</a>
   </nav>
 </header>
 
