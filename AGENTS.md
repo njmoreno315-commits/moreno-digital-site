@@ -1,6 +1,7 @@
 # AGENTS.md for Moreno Digital site
 
 Read the team's brain first: [`moreno-founder-os/brain/README.md`](https://github.com/njmoreno315-commits/moreno-founder-os/blob/main/brain/README.md). Attach `moreno-founder-os` to your session to read it.
+Then read [`STATE.md`](STATE.md): where this project stands now.
 
 ## What this project is
 The public website for Moreno Digital, joeymorenodigital.com: one `index.html` served by GitHub Pages from `main`.
@@ -27,5 +28,6 @@ Serve the folder (`python3 -m http.server 8765`) and open it in a browser at pho
 - `moreno-founder-os/brain/playbooks/browser-testing.md`
 
 ## Before you finish
+- Update `STATE.md` in the same PR if you changed what it tracks (see `moreno-founder-os/brain/playbooks/state.md`).
 - Add what you learned to `moreno-founder-os/brain/lessons/`, by PR.
 - Put any new idea on the idea board, [moreno-digital-products #3](https://github.com/njmoreno315-commits/moreno-digital-products/issues/3), with a new ID.
